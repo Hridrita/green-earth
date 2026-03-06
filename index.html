@@ -3,9 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Green_Earth</title>
+
+    <!--tailwind + daisy UI-->
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<!--font awesome-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<!--goggle font-->
+
+
 </head>
 <body>
+
+    <main class="container mx-auto text-center">
+        <h2 class="text-[#4ade80] font-bold text-4xl">Choose Your Tress</h2>
+
+        <!--categories-->
+        <div class="grid grid-cols-12 gap-8 ">
+            <div class="bg-white card card-body shadow-xl col-span-3">
+                <h2 class="font-bold text-2xl">Categories</h2>
+
+                <div>
+                    <button id="all-tress-btn" class="btn btn-success w-full">All Tress</button>
+
+                    <!--categories container-->
+                    <div id="categories-container" class="space-y-3">
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!--tress-->
+            <div class=" bg-yellow-300 col-span-6">
+                tress
+            </div>
+
+            <!--cart-->
+            <div class="bg-green-300 col-span-3">
+                cart
+            </div>
+        </div>
+    </main>
     
+
+    <script src="script.js"></script>
 </body>
 </html>
