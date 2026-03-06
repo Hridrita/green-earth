@@ -1,44 +1,104 @@
 const categoriesConatiner = document.getElementById("categories-container");
 const tressConatiner = document.getElementById("trees-container");
 const loadingSpinner = document.getElementById("loading-spinner");
+const allTreesButton = document.getElementById("all-tress-btn");
+
+
+
+function showLoading (){
+    loadingSpinner.classList.remove("hidden");
+    tressConatiner.innerHTML = "";
+}
+
+
+
+
+function hideLoading(){
+    loadingSpinner.classList.add("hidden")
+}
+
 
 
 async function loadCategories (){
-
 const res = await fetch("https://openapi.programming-hero.com/api/categories");
 
 const data = await res.json();
 console.log(data);
-
 //console.log(categoriesConatiner);
+
 data.categories.forEach((category) =>  {
 //console.log(category);
-
 const btn = document.createElement("button");
 btn.className = "btn btn-outline w-full";
 btn.textContent = category.category_name;
+btn.onclick = () => selectCategory(category.id, btn);
 categoriesConatiner.appendChild(btn);
 });
 }
 
 
-async function loadTress() {
-    loadingSpinner.classList.remove("hidden");
 
+async function selectCategory (categoryID, btn){
+console.log(categoryID, btn);
+showLoading();
+
+const allButtons = document.querySelectorAll("#categories-container button, #all-tress-btn");
+console.log(allButtons);
+
+allButtons.forEach((btn) => {
+    btn.classList.remove("btn-primary");
+    btn.classList.add("btn-outline");
+});
+
+btn.classList.add("btn-primary");
+btn.classList.remove("btn-outline");
+
+const res = await fetch(`https://openapi.programming-hero.com/api/category/${categoryID}`);
+const data = await res.json();
+
+console.log(data);
+displayTrees(data.plants);
+
+hideLoading();
+
+}
+
+
+allTreesButton.addEventListener("click", () =>{
+    //button style
+    const allButtons = document.querySelectorAll("#categories-container button, #all-tress-btn");
+console.log(allButtons);
+
+allButtons.forEach((btn) => {
+    btn.classList.remove("btn-primary");
+    btn.classList.add("btn-outline");
+
+    loadTress();
+});
+
+allTreesButton.add("btn-primary");
+allTreesButton.remove("btn-outline");
+
+})
+
+
+
+async function loadTress() {
+    showLoading();
     const res = await fetch("https://openapi.programming-hero.com/api/plants");
     const data = await res.json();
 
-    loadingSpinner.classList.add("hidden");
-    displayTrees(data);
-    
+    hideLoading();
+    displayTrees(data.plants);
 }
+
+
 
 function displayTrees(trees){
     console.log(trees);
-    trees.plants.forEach((tree) =>{
+    trees.forEach((tree) =>{
         console.log(tree);
     
-
 const card = document.createElement("div");
 card.className = "card bg-base-100 shadow-sm";
 card.innerHTML = `
@@ -60,9 +120,6 @@ card.innerHTML = `
 
 tressConatiner.appendChild(card);
 });
-
-
-
 }
 
 
