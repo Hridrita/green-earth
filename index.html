@@ -18,8 +18,8 @@
 </head>
 <body>
 
-    <main class="container mx-auto text-center">
-        <h2 class="text-[#4ade80] font-bold text-4xl">Choose Your Tress</h2>
+    <main class="container mx-auto ">
+        <h2 class="text-[#4ade80] font-bold text-4xl text-center">Choose Your Tress</h2>
 
         <!--categories-->
         <div class="grid grid-cols-12 gap-8 ">
@@ -30,20 +30,30 @@
                     <button id="all-tress-btn" class="btn btn-success w-full">All Tress</button>
 
                     <!--categories container-->
-                    <div id="categories-container" class="space-y-3">
+                    <div id="categories-container" class="bg-white card card-body shadow-xl space-y-3">
 
                     </div>
                 </div>
 
             </div>
 
-            <!--tress-->
-            <div class=" bg-yellow-300 col-span-6">
-                tress
+            <!--trees-->
+            <div class="col-span-6">
+              <div id="trees-container" class="bg-white card card-body shadow-xl grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+
+              </div>
+
+               <!--loading spinner-->
+               <div id="loading-spinner" class="h-[60vh] flex hidden justify-center items-center">
+                <span class="loading loading-spinner loading-xl"></span>
+            </div>
+              
+
             </div>
 
             <!--cart-->
-            <div class="bg-green-300 col-span-3">
+            <div class="bg-white card card-body shadow-xl col-span-3">
                 cart
             </div>
         </div>
